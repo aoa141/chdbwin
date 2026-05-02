@@ -19,15 +19,12 @@
     <ProjectReference Include="..\ChDb.Net\ChDb.Net.csproj" />
   </ItemGroup>
 
-  <!-- Copy native DLL to output for tests -->
+  <!-- Copy the native DLL built by the VC++ project into the test output. -->
   <ItemGroup>
-    <None Include="..\..\src\build\Debug\libchdb.dll" Condition="Exists('..\..\src\build\Debug\libchdb.dll')">
+    <None Include="..\..\build\$(Configuration)\libchdb.dll" Condition="Exists('..\..\build\$(Configuration)\libchdb.dll')">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <Link>libchdb.dll</Link>
-    </None>
-    <None Include="..\..\src\build\Release\libchdb.dll" Condition="Exists('..\..\src\build\Release\libchdb.dll')">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <Link>libchdb.dll</Link>
+      <TargetPath>libchdb.dll</TargetPath>
     </None>
   </ItemGroup>
 
