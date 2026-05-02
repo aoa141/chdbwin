@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ChDb</RootNamespace>
+    <AssemblyName>ChDb.Net</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Description>C# wrapper for chDB - the embedded ClickHouse engine</Description>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>

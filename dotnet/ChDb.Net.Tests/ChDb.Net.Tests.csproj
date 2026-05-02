@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.7.0" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.7.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ChDb.Net\ChDb.Net.csproj" />
+  </ItemGroup>
+
+  <!-- Copy native DLL to output for tests -->
+  <ItemGroup>
+    <None Include="..\..\src\build\Debug\libchdb.dll" Condition="Exists('..\..\src\build\Debug\libchdb.dll')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>libchdb.dll</Link>
+    </None>
+    <None Include="..\..\src\build\Release\libchdb.dll" Condition="Exists('..\..\src\build\Release\libchdb.dll')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>libchdb.dll</Link>
+    </None>
+  </ItemGroup>
+
+</Project>
